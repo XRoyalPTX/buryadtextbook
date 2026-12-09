@@ -33,6 +33,7 @@
                 <nav class="menu-btns">
                     <a href="{% url 'home' %}" class="menu-btn mx-3 {% if request.path == '/' %}active{% endif %}">{% trans "Главная" %}</a>
                     <a href="{% url 'courses' %}" class="menu-btn mx-3 {% if request.path == '/courses/' %}active{% endif %}">{% trans "Курсы" %}</a>
+                    <a href="{% url 'deck_list' %}" class="menu-btn mx-3 {% if '/flashcards/' in request.path %}active{% endif %}">{% trans "Карточки" %}</a>
                     <a href="{% url 'dictionary' %}" class="menu-btn mx-3 {% if request.path == '/features/dictionary/' %}active{% endif %}">{% trans 'Словарь' %}</a>
                     {% if user.role == 'expert' or user.is_superuser %}
                         <a href="{% url 'studio_courses' user.username %}" class="studio-btn mx-3">{% trans 'Студия' %}</a>
@@ -109,6 +110,7 @@
                 {% endif %}
                 <a href="{% url 'home' %}" class="menu-btn {% if request.path == '/' %}active{% endif %}">{% trans 'Главная' %}</a>
                 <a href="{% url 'courses' %}" class="menu-btn {% if request.path == '/courses/' %}active{% endif %}">{% trans 'Курсы' %}</a>
+                <a href="{% url 'deck_list' %}" class="menu-btn {% if '/flashcards/' in request.path %}active{% endif %}">{% trans 'Карточки' %}</a>
                 <a href="{% url 'dictionary' %}" class="menu-btn {% if request.path == '/features/dictionary/' %}active{% endif %}">{% trans 'Словарь' %}</a>
                 {% if user.role == 'expert' or user.is_superuser %}
                     <a href="{% url 'studio_courses' user.username %}" class="studio-btn {% if request.path == '/courses/studio/' %}active{% endif %}">{% trans 'Студия' %}</a>
@@ -163,7 +165,8 @@
                     <div class="footer-list">
                         <h5 style="color: rgb(15,23,42)">{% trans 'Ссылки' %}</h5>
                         <a href="{% url 'home' %}">{% trans 'Главная' %}</a><br>
-                        <a href="{% url 'courses' %}">{% trans 'Курсы' %}</a>
+                        <a href="{% url 'courses' %}">{% trans 'Курсы' %}</a><br>
+                        <a href="{% url 'deck_list' %}">{% trans 'Карточки' %}</a>
                     </div>
                 </div>
 

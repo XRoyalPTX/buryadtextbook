@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Сэсэн | {% trans "Управление набором" %} | {{ deck.title }}{% endblock %}
+
+{% block extrahead %}
+<link rel="stylesheet" href="{% static 'flashcards/css/flashcards.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="flashcards-main">
+
+    <a href="{% url 'deck_list' %}" class="fc-btn fc-back-link">&larr; {% trans "К списку наборов" %}</a>
+
+    <div class="fc-hero-box">
+        <div class="deck-badges">
+            <span class="fc-badge fc-badge-count">
+                {% blocktrans with cnt=cards|length %}Карточек: {{ cnt }}{% endblocktrans %}
+            </span>
+            {% if deck.is_published %}
+                <span class="fc-badge fc-badge-published">{% trans "Опубликован для всех" %}</span>
+            {% else %}
+                <span class="fc-badge fc-badge-private">{% trans "Личный (виден только вам)" %}</span>
+            {% endif %}
+        </div>
+
+        <h2>{{ deck.title }}</h2>
+        {% if deck.description %}
+            <p class="fc-hero-desc">{{ deck.description }}</p>
+        {% else %}
+            <p class="fc-hero-desc">{% trans "Описание не указано." %}</p>
+        {% endif %}
+
+        <div class="fc-hero-actions">
+            {% if cards %}
+                <a href="{% url 'study_deck' deck.id %}" class="fc-btn fc-btn-solid">{% trans "Тренироваться" %}</a>
+            {% endif %}
+
+            <a href="{% url 'update_deck' deck.id %}" class="fc-btn">{% trans "Изменить название и описание" %}</a>
+
+            {% if can_publish %}
+                <form action="{% url 'toggle_publish_deck' deck.id %}" method="post">
+                    {% csrf_token %}
+                    {% if deck.is_published %}
+                        <button type="submit" class="fc-btn fc-btn-warning">{% trans "В черновик" %}</button>
+                    {% else %}
+                        <button type="submit" class="fc-btn fc-btn-success">{% trans "Опубликовать для всех" %}</button>
+                    {% endif %}
+                </form>
+            {% endif %}
+
+            <form action="{% url 'delete_deck' deck.id %}" method="post" onsubmit="return confirm('{% trans "Удалить этот набор вместе со всеми карточками?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="fc-btn fc-btn-danger">{% trans "Удалить набор" %}</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="fc-add-card-box">
+        <h4>{% trans "Добавить карточку" %}</h4>
+        <form action="{% url 'add_card' deck.id %}" method="post">
+            {% csrf_token %}
+
+            {% if card_form.non_field_errors %}
+                <div class="fc-errors mb-3">{{ card_form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3">
+                <div class="col-12 col-md-5">
+                    <div class="fc-form-group mb-0">
+                        <label for="{{ card_form.term.id_for_label }}">{{ card_form.term.label }}</label>
+                        {{ card_form.term }}
+                        {% if card_form.term.errors %}
+                            <div class="fc-errors">{{ card_form.term.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-12 col-md-7">
+                    <div class="fc-form-group mb-0">
+                        <label for="{{ card_form.definition.id_for_label }}">{{ card_form.definition.label }}</label>
+                        {{ card_form.definition }}
+                        {% if card_form.definition.errors %}
+                            <div class="fc-errors">{{ card_form.definition.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3 text-end">
+                <button type="submit" class="fc-btn fc-btn-solid">+ {% trans "Добавить карточку" %}</button>
+            </div>
+        </form>
+    </div>
+
+    <h3 class="fc-section-title">{% trans "Карточки в наборе" %} ({{ cards|length }})</h3>
+
+    {% for card in cards %}
+    <div class="fc-card-item" id="card-{{ card.id }}">
+        <div class="fc-card-item-content">
+            <div class="fc-card-term">{{ forloop.counter }}. {{ card.term }}</div>
+            <div class="fc-card-def">{{ card.definition }}</div>
+        </div>
+        <div class="fc-card-item-actions">
+            <a href="{% url 'update_card' deck.id card.id %}" class="fc-btn">{% trans "Изменить" %}</a>
+            <form action="{% url 'delete_card' deck.id card.id %}" method="post" onsubmit="return confirm('{% trans "Удалить эту карточку?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="fc-btn fc-btn-danger">{% trans "Удалить" %}</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="fc-empty-box">
+        <p>{% trans "В этом наборе пока нет карточек. Добавьте первую карточку с помощью формы выше!" %}</p>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

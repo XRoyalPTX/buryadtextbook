@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Сэсэн | {{ deck.title }}{% endblock %}
+
+{% block extrahead %}
+<link rel="stylesheet" href="{% static 'flashcards/css/flashcards.css' %}">
+{% endblock %}
+
+{% block extrajs %}
+<script src="{% static 'flashcards/js/study_deck.js' %}"></script>
+{% endblock %}
+
+{% block main %}
+<div class="flashcards-main">
+
+    <div class="fc-study-wrapper">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <a href="{% url 'deck_list' %}" class="fc-btn">&larr; {% trans "К списку наборов" %}</a>
+            {% if is_owner_or_admin %}
+                <a href="{% url 'manage_deck' deck.id %}" class="fc-btn fc-btn-secondary">{% trans "Управление набором" %}</a>
+            {% endif %}
+        </div>
+
+        <div class="fc-study-header">
+            <div>
+                <h1>{{ deck.title }}</h1>
+                <div class="deck-author mb-1">
+                    {% trans "Автор" %}: {{ deck.author.last_name }} {{ deck.author.first_name }} (@{{ deck.author.username }})
+                </div>
+                {% if deck.description %}
+                    <p class="fc-subtitle">{{ deck.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if cards %}
+            {{ cards_data|json_script:"flashcards-data" }}
+
+            <div class="fc-progress-bar-wrap">
+                <div class="fc-progress-bar-fill" id="fc-progress-fill"></div>
+            </div>
+
+            <div class="fc-toolbar">
+                <div class="fc-counter" id="fc-counter">1 / {{ cards|length }}</div>
+                <div class="fc-toolbar-btns">
+                    <button type="button" class="fc-tool-btn" id="fc-shuffle-btn">{% trans "Перемешать" %}</button>
+                    <button type="button" class="fc-tool-btn" id="fc-swap-btn">{% trans "Сначала перевод" %}</button>
+                    <button type="button" class="fc-tool-btn" id="fc-restart-btn">{% trans "Сначала" %}</button>
+                </div>
+            </div>
+
+            <div class="flashcard-stage"
+                 id="flashcard-stage"
+                 data-label-term="{% trans 'Термин' %}"
+                 data-label-definition="{% trans 'Перевод / определение' %}">
+                <div class="flashcard-inner">
+                    <div class="flashcard-face flashcard-front">
+                        <span class="flashcard-side-label" id="fc-front-label">{% trans "Термин" %}</span>
+                        <div class="flashcard-text" id="fc-front-text">{{ cards.0.term }}</div>
+                        <span class="flashcard-hint">{% trans "Нажмите на карточку или Пробел, чтобы перевернуть" %}</span>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <span class="flashcard-side-label" id="fc-back-label">{% trans "Перевод / определение" %}</span>
+                        <div class="flashcard-text" id="fc-back-text">{{ cards.0.definition }}</div>
+                        <span class="flashcard-hint">{% trans "Нажмите на карточку или Пробел, чтобы перевернуть" %}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-nav-controls">
+                <button type="button" class="fc-btn fc-nav-btn" id="fc-prev-btn">&larr; {% trans "Назад" %}</button>
+                <button type="button" class="fc-btn fc-btn-solid fc-nav-btn" id="fc-flip-btn">{% trans "Перевернуть" %}</button>
+                <button type="button" class="fc-btn fc-nav-btn" id="fc-next-btn">{% trans "Далее" %} &rarr;</button>
+            </div>
+
+            <div class="fc-terms-list-section">
+                <h3 class="fc-section-title">{% trans "Все карточки в наборе" %} ({{ cards|length }})</h3>
+                {% for card in cards %}
+                <div class="fc-card-item">
+                    <div class="fc-card-item-content">
+                        <div class="fc-card-term">{{ forloop.counter }}. {{ card.term }}</div>
+                        <div class="fc-card-def">{{ card.definition }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="fc-empty-box">
+                <p>{% trans "В этом наборе пока нет ни одной карточки." %}</p>
+                {% if is_owner_or_admin %}
+                    <a href="{% url 'manage_deck' deck.id %}" class="fc-btn fc-btn-solid mt-3">+ {% trans "Добавить карточки" %}</a>
+                {% endif %}
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

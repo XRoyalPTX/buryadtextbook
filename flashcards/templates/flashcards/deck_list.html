@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Сэсэн | {% trans "Карточки" %}{% endblock %}
+
+{% block extrahead %}
+<link rel="stylesheet" href="{% static 'flashcards/css/flashcards.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="flashcards-main">
+
+    <div class="fc-header-row">
+        <div>
+            <h1>{% trans "Флеш-карточки" %}</h1>
+            <p class="fc-subtitle">{% trans "Изучайте бурятские слова и выражения по наборам экспертов или создавайте собственные карточки." %}</p>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'create_deck' %}" class="fc-btn fc-btn-solid">+ {% trans "Создать набор" %}</a>
+            {% else %}
+                <a href="{% url 'login' %}?next={% url 'create_deck' %}" class="fc-btn">{% trans "Войдите, чтобы создать набор" %}</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+    <section class="fc-section-block">
+        <h2 class="fc-section-title">{% trans "Мои наборы карточек" %}</h2>
+
+        {% if my_decks %}
+        <div class="row g-3">
+            {% for deck in my_decks %}
+            <div class="col-12 col-sm-6 col-md-4" id="my-deck-{{ deck.id }}">
+                <div class="deck-card">
+                    <div class="deck-badges">
+                        <span class="fc-badge fc-badge-count">
+                            {% blocktrans with cnt=deck.cards_count %}Карточек: {{ cnt }}{% endblocktrans %}
+                        </span>
+                        {% if deck.is_published %}
+                            <span class="fc-badge fc-badge-published">{% trans "Опубликован" %}</span>
+                        {% else %}
+                            <span class="fc-badge fc-badge-private">{% trans "Личный" %}</span>
+                        {% endif %}
+                    </div>
+
+                    <h2>{{ deck.title }}</h2>
+                    {% if deck.description %}
+                        <p class="deck-description">{{ deck.description }}</p>
+                    {% else %}
+                        <p class="deck-description text-muted">{% trans "Без описания" %}</p>
+                    {% endif %}
+
+                    <div class="deck-card-actions">
+                        <a href="{% url 'study_deck' deck.id %}" class="fc-btn fc-btn-solid">{% trans "Учить" %}</a>
+                        <a href="{% url 'manage_deck' deck.id %}" class="fc-btn">{% trans "Управление" %}</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="fc-empty-box">
+            <p>{% trans "У вас пока нет собственных наборов карточек. Создайте свой первый набор для запоминания слов!" %}</p>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="fc-section-block">
+        <h2 class="fc-section-title">{% trans "Опубликованные наборы" %}</h2>
+
+        {% if public_decks %}
+        <div class="row g-3">
+            {% for deck in public_decks %}
+            <div class="col-12 col-sm-6 col-md-4" id="public-deck-{{ deck.id }}">
+                <div class="deck-card">
+                    <div class="deck-badges">
+                        <span class="fc-badge fc-badge-count">
+                            {% blocktrans with cnt=deck.cards_count %}Карточек: {{ cnt }}{% endblocktrans %}
+                        </span>
+                    </div>
+
+                    <h2>{{ deck.title }}</h2>
+                    <div class="deck-author">
+                        {% trans "Автор" %}: {{ deck.author.last_name }} {{ deck.author.first_name }} (@{{ deck.author.username }})
+                    </div>
+
+                    {% if deck.description %}
+                        <p class="deck-description">{{ deck.description }}</p>
+                    {% else %}
+                        <p class="deck-description text-muted">{% trans "Без описания" %}</p>
+                    {% endif %}
+
+                    <div class="deck-card-actions">
+                        <a href="{% url 'study_deck' deck.id %}" class="fc-btn">{% trans "Открыть набор" %}</a>
+                        {% if user.is_authenticated and user == deck.author or user.is_superuser %}
+                            <a href="{% url 'manage_deck' deck.id %}" class="fc-btn fc-btn-secondary">{% trans "Управление" %}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="fc-empty-box">
+            <p>{% trans "Пока нет опубликованных наборов карточек от экспертов." %}</p>
+        </div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

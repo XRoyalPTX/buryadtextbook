@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Сэсэн | {% trans "Редактирование карточки" %}{% endblock %}
+
+{% block extrahead %}
+<link rel="stylesheet" href="{% static 'flashcards/css/flashcards.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="flashcards-main">
+
+    <div class="fc-form-card">
+        <a href="{% url 'manage_deck' deck.id %}" class="fc-btn fc-back-link">&larr; {% trans "Назад к набору" %}</a>
+
+        <h3>{% trans "Редактирование карточки" %}</h3>
+        <p class="fc-subtitle mb-3">{% blocktrans with title=deck.title %}Набор: <strong>{{ title }}</strong>{% endblocktrans %}</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="fc-errors mb-3">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="fc-form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="fc-errors">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="fc-btn fc-btn-solid w-100 mt-2">{% trans "Сохранить изменения" %}</button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
