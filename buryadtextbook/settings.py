@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'features',
     'quizzes',
     'social',
+    'flashcards',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

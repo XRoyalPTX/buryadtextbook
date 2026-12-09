@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 18:55+0300\n"
+"POT-Creation-Date: 2026-12-09 18:01+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\buryadtextbook\settings.py:132
+#: .\buryadtextbook\settings.py:133
 msgid "Russian"
 msgstr "Русский"
 
-#: .\buryadtextbook\settings.py:133
+#: .\buryadtextbook\settings.py:134
 msgid "English"
 msgstr "Английский"
 
@@ -59,20 +59,21 @@ msgid "Описание курса не может быть длиннее 1500 
 msgstr "Course description cannot exceed 1500 characters."
 
 #: .\courses\models.py:24 .\courses\templates\courses\courses.html:39
-#| msgid "Об авторах"
+#: .\flashcards\models.py:27
+#: .\flashcards\templates\flashcards\deck_list.html:87
+#: .\flashcards\templates\flashcards\study_deck.html:30
 msgid "Автор"
 msgstr "Author"
 
-#: .\courses\models.py:27 .\courses\models.py:72
+#: .\courses\models.py:27 .\courses\models.py:72 .\flashcards\models.py:29
 msgid "Опубликовано"
 msgstr "Published"
 
-#: .\courses\models.py:28
+#: .\courses\models.py:28 .\flashcards\models.py:30
 msgid "Дата создания"
 msgstr "Creation date"
 
-#: .\courses\models.py:29
-#| msgid "Аккаунт успешно создан."
+#: .\courses\models.py:29 .\flashcards\models.py:31
 msgid "Последнее изменение"
 msgstr "Last modified"
 
@@ -105,7 +106,6 @@ msgstr ""
 
 #: .\courses\models.py:71 .\courses\models.py:93
 #: .\courses\templates\courses\course.html:3
-#| msgid "Курсы"
 msgid "Курс"
 msgstr "Course"
 
@@ -118,7 +118,6 @@ msgid "Дата завершения курса"
 msgstr "Course completion date"
 
 #: .\courses\models.py:94 .\courses\models.py:107 .\users\models.py:55
-#| msgid "Студия"
 msgid "Студент"
 msgstr "Student"
 
@@ -182,6 +181,7 @@ msgstr "Go to lesson"
 
 #: .\courses\templates\courses\course_card.html:7
 #: .\courses\templates\courses\lesson_card.html:9
+#: .\flashcards\templates\flashcards\deck_list.html:42
 msgid "Опубликован"
 msgstr "Published"
 
@@ -195,7 +195,6 @@ msgid "Уроков"
 msgstr "Lessons"
 
 #: .\courses\templates\courses\course_card.html:19
-#| msgid "Студия"
 msgid "Студентов"
 msgstr "Students"
 
@@ -206,6 +205,7 @@ msgstr "Are you sure you want to move course %(title)s to draft?"
 
 #: .\courses\templates\courses\course_card.html:31
 #: .\courses\templates\courses\lesson_card.html:34
+#: .\flashcards\templates\flashcards\manage_deck.html:46
 msgid "В черновик"
 msgstr "To draft"
 
@@ -243,7 +243,7 @@ msgstr "Delete course"
 #: .\courses\templates\courses\courses.html:3
 #: .\courses\templates\courses\studio_courses.html:3
 #: .\home\templates\home\homepage.html:38 .\templates\base.html:35
-#: .\templates\base.html:111 .\templates\base.html:166
+#: .\templates\base.html:112 .\templates\base.html:168
 msgid "Курсы"
 msgstr "Courses"
 
@@ -312,7 +312,6 @@ msgid "Пройти тест"
 msgstr "Take quiz"
 
 #: .\courses\templates\courses\lesson.html:57
-#| msgid "Написать поддержке"
 msgid "Отметить пройденным"
 msgstr "Mark as completed"
 
@@ -321,7 +320,6 @@ msgid "Перепройти тест"
 msgstr "Retake quiz"
 
 #: .\courses\templates\courses\lesson.html:64
-#| msgid "О проекте"
 msgid "Урок пройден"
 msgstr "Lesson completed"
 
@@ -370,13 +368,14 @@ msgstr ""
 "in complete data loss, including quizzes."
 
 #: .\courses\templates\courses\lesson_card.html:64
+#: .\flashcards\templates\flashcards\manage_deck.html:108
 #: .\social\templates\social\comment_item.html:91
 msgid "Удалить"
 msgstr "Delete"
 
 #: .\courses\templates\courses\studio_courses.html:3
-#: .\courses\templates\courses\studio_lessons.html:3 .\templates\base.html:38
-#: .\templates\base.html:114
+#: .\courses\templates\courses\studio_lessons.html:3 .\templates\base.html:39
+#: .\templates\base.html:116
 msgid "Студия"
 msgstr "Studio"
 
@@ -407,12 +406,10 @@ msgstr ""
 "Welcome to %(username)s's studio. Let's see what this expert has created!"
 
 #: .\courses\templates\courses\studio_courses.html:43
-#| msgid "Курсы"
 msgid "Курсов"
 msgstr "Courses"
 
 #: .\courses\templates\courses\studio_courses.html:52
-#| msgid "Тесты"
 msgid "Тестов"
 msgstr "Quizzes"
 
@@ -437,7 +434,6 @@ msgid "Список уроков курса"
 msgstr "Course lessons list"
 
 #: .\courses\templates\courses\studio_lessons.html:26
-#| msgid "Написать поддержке"
 msgid "Создать новый урок"
 msgstr "Create new lesson"
 
@@ -464,7 +460,6 @@ msgstr "Back to studio"
 
 #: .\courses\templates\courses\update_lesson.html:3
 #: .\courses\templates\courses\update_lesson.html:20
-#| msgid "Интерактивное изучение"
 msgid "Редактирование урока"
 msgstr "Edit lesson"
 
@@ -481,22 +476,18 @@ msgid "Курс не найден."
 msgstr "Course not found."
 
 #: .\courses\views.py:112
-#| msgid "Аккаунт успешно создан."
 msgid "Курс успешно создан."
 msgstr "Course has been created successfully."
 
 #: .\courses\views.py:135
-#| msgid "Вы успешно вошли в аккаунт."
 msgid "Курс успешно отредактирован"
 msgstr "Course has been edited successfully."
 
 #: .\courses\views.py:138 .\courses\views.py:275
-#| msgid "Вы не ввели никаких изменений."
 msgid "Вы не ввели никаких изменений"
 msgstr "You haven't made any changes."
 
 #: .\courses\views.py:157
-#| msgid "Аккаунт успешно создан."
 msgid "Курс успешно удален."
 msgstr "Course has been deleted successfully."
 
@@ -514,18 +505,15 @@ msgstr "You need to enroll in the course to view lessons."
 
 #: .\courses\views.py:243
 #, python-format
-#| msgid "Аккаунт успешно создан."
 msgid "Урок №%(order_num)s успешно создан."
 msgstr "Lesson #%(order_num)s created successfully."
 
 #: .\courses\views.py:272
 #, python-format
-#| msgid "Аккаунт успешно создан."
 msgid "Урок №%(order_num)s успешно изменен."
 msgstr "Lesson #%(order_num)s updated successfully."
 
 #: .\courses\views.py:299
-#| msgid "Аккаунт успешно создан."
 msgid "Урок успешно удален."
 msgstr "Lesson has been deleted successfully."
 
@@ -534,7 +522,6 @@ msgid "У вас нет прав для удаления этого урока."
 msgstr "You do not have permission to delete this lesson."
 
 #: .\courses\views.py:399
-#| msgid "Вы успешно вошли в аккаунт."
 msgid "Курс успешно опубликован."
 msgstr "Course published successfully."
 
@@ -545,17 +532,14 @@ msgid ""
 msgstr "The course cannot be published because it has no published lessons."
 
 #: .\courses\views.py:437
-#| msgid "Вы успешно вошли в аккаунт."
 msgid "Курс успешно добавлен в черновик."
 msgstr "Course moved to draft successfully."
 
 #: .\courses\views.py:462
-#| msgid "Аккаунт успешно создан."
 msgid "Урок успешно опубликован."
 msgstr "Lesson published successfully."
 
 #: .\courses\views.py:491
-#| msgid "Аккаунт успешно создан."
 msgid "Урок успешно добавлен в черновик."
 msgstr "Lesson moved to draft successfully."
 
@@ -594,8 +578,8 @@ msgid "Сэсэн"
 msgstr "Sesen"
 
 #: .\features\templates\features\dictionary.html:3
-#: .\features\templates\features\dictionary.html:26 .\templates\base.html:36
-#: .\templates\base.html:112
+#: .\features\templates\features\dictionary.html:26 .\templates\base.html:37
+#: .\templates\base.html:114
 msgid "Словарь"
 msgstr "Dictionary"
 
@@ -622,7 +606,6 @@ msgid "Произошла ошибка сервера."
 msgstr "A server error occurred."
 
 #: .\features\templates\features\dictionary.html:29
-#| msgid "бурятского языка"
 msgid "бурятско-русский"
 msgstr "Buryat-Russian"
 
@@ -670,8 +653,446 @@ msgstr ""
 "Implemented using the free <a href=\"https://burlang.ru/api/v1\">burlang "
 "API</a>"
 
-#: .\home\templates\home\about.html:3 .\templates\base.html:173
-#| msgid "Об авторах"
+#: .\flashcards\forms.py:14
+#| msgid "сэсэн | веб-приложение для изучения бурятского языка"
+msgid "Например: Базовые глаголы бурятского языка"
+msgstr "For example: Basic Buryat verbs"
+
+#: .\flashcards\forms.py:22
+msgid "Краткое описание набора (необязательно)"
+msgstr "Short set description (optional)"
+
+#: .\flashcards\forms.py:31
+#| msgid "Введите понятное название для теста."
+msgid "Введите название набора."
+msgstr "Please enter a set title."
+
+#: .\flashcards\forms.py:43
+msgid "Слово или фраза (например: Сайн байна)"
+msgstr "Word or phrase (e.g., Сайн байна)"
+
+#: .\flashcards\forms.py:51
+msgid "Перевод или значение (например: Здравствуйте)"
+msgstr "Translation or meaning (e.g., Hello)"
+
+#: .\flashcards\forms.py:60
+#| msgid "Введите пароль ещё раз."
+msgid "Введите термин."
+msgstr "Please enter a term."
+
+#: .\flashcards\forms.py:66
+#| msgid "Введите понятное название для теста."
+msgid "Введите перевод или определение."
+msgstr "Please enter a translation or definition."
+
+#: .\flashcards\models.py:13
+#| msgid "Название курса"
+msgid "Название набора"
+msgstr "Set title"
+
+#: .\flashcards\models.py:15
+#| msgid "Название урока не может быть длиннее 120 символов."
+msgid "Название набора не может быть длиннее 120 символов."
+msgstr "Set title cannot exceed 120 characters."
+
+#: .\flashcards\models.py:18
+#| msgid "Описание курса"
+msgid "Описание набора"
+msgstr "Set description"
+
+#: .\flashcards\models.py:21
+#| msgid "Описание теста не может быть длиннее 1000 символов."
+msgid "Описание набора не может быть длиннее 1000 символов."
+msgstr "Set description cannot exceed 1000 characters."
+
+#: .\flashcards\models.py:35 .\flashcards\models.py:75
+msgid "Набор карточек"
+msgstr "Flashcard set"
+
+#: .\flashcards\models.py:36
+msgid "Наборы карточек"
+msgstr "Flashcard sets"
+
+#: .\flashcards\models.py:47
+#| msgid "Автором курса может быть только пользователь с ролью \"Эксперт\""
+msgid ""
+"Публиковать наборы карточек для всех могут только пользователи с ролью "
+"\"Эксперт\"."
+msgstr ""
+"Only users with the \"Expert\" role can publish flashcard sets for everyone."
+
+#: .\flashcards\models.py:51 .\flashcards\views.py:151
+msgid ""
+"Нельзя опубликовать пустой набор карточек. Добавьте хотя бы одну карточку."
+msgstr "You cannot publish an empty flashcard set. Add at least one card."
+
+#: .\flashcards\models.py:78
+msgid "Термин (лицевая сторона)"
+msgstr "Term (front side)"
+
+#: .\flashcards\models.py:80
+#| msgid "Фамилия не может быть длиннее 50 символов."
+msgid "Термин не может быть длиннее 255 символов."
+msgstr "Term cannot exceed 255 characters."
+
+#: .\flashcards\models.py:83
+msgid "Перевод / определение (обратная сторона)"
+msgstr "Translation / definition (back side)"
+
+#: .\flashcards\models.py:84
+#| msgid "Комментарий не может быть длиннее 1000 символов."
+msgid "Определение не может быть длиннее 1000 символов."
+msgstr "Definition cannot exceed 1000 characters."
+
+#: .\flashcards\models.py:89
+#| msgid "Порядковый номер урока"
+msgid "Порядковый номер"
+msgstr "Order number"
+
+#: .\flashcards\models.py:94
+msgid "Карточка"
+msgstr "Flashcard"
+
+#: .\flashcards\models.py:95
+#: .\flashcards\templates\flashcards\deck_list.html:5 .\templates\base.html:36
+#: .\templates\base.html:113 .\templates\base.html:169
+msgid "Карточки"
+msgstr "Flashcards"
+
+#: .\flashcards\templates\flashcards\card_form.html:5
+#: .\flashcards\templates\flashcards\card_form.html:17
+#| msgid "Редактирование урока"
+msgid "Редактирование карточки"
+msgstr "Edit card"
+
+#: .\flashcards\templates\flashcards\card_form.html:15
+#: .\flashcards\templates\flashcards\deck_form.html:16
+#| msgid "Назад к конструктору"
+msgid "Назад к набору"
+msgstr "Back to set"
+
+#: .\flashcards\templates\flashcards\card_form.html:18
+#, python-format
+#| msgid "К уроку: <strong>%(title)s</strong>"
+msgid "Набор: <strong>%(title)s</strong>"
+msgstr "Set: <strong>%(title)s</strong>"
+
+#: .\flashcards\templates\flashcards\card_form.html:37
+#: .\flashcards\templates\flashcards\deck_form.html:50
+#: .\quizzes\templates\quizzes\update_quiz.html:57
+msgid "Сохранить изменения"
+msgstr "Save changes"
+
+#: .\flashcards\templates\flashcards\deck_form.html:5
+#| msgid "Редактирование курса"
+msgid "Редактирование набора"
+msgstr "Edit set"
+
+#: .\flashcards\templates\flashcards\deck_form.html:5
+#| msgid "Создание курса"
+msgid "Создание набора"
+msgstr "Create set"
+
+#: .\flashcards\templates\flashcards\deck_form.html:17
+#| msgid "Редактирование урока"
+msgid "Редактирование набора карточек"
+msgstr "Edit flashcard set"
+
+#: .\flashcards\templates\flashcards\deck_form.html:19
+#: .\flashcards\templates\flashcards\manage_deck.html:14
+#: .\flashcards\templates\flashcards\study_deck.html:20
+#| msgid "К списку курсов"
+msgid "К списку наборов"
+msgstr "Back to sets"
+
+#: .\flashcards\templates\flashcards\deck_form.html:20
+#| msgid "Создание нового урока"
+msgid "Создание набора карточек"
+msgstr "Create flashcard set"
+
+#: .\flashcards\templates\flashcards\deck_form.html:21
+msgid ""
+"Укажите название и описание, после чего вы сможете наполнить набор "
+"карточками."
+msgstr "Enter a title and description, then populate your set with cards."
+
+#: .\flashcards\templates\flashcards\deck_form.html:38
+msgid "До 120 символов."
+msgstr "Up to 120 characters."
+
+#: .\flashcards\templates\flashcards\deck_form.html:40
+#| msgid "До 20 символов (буквы, цифры и @/./+/-/_)."
+msgid "До 1000 символов (необязательно)."
+msgstr "Up to 1000 characters (optional)."
+
+#: .\flashcards\templates\flashcards\deck_form.html:52
+#| msgid "Создать и добавить вопросы"
+msgid "Создать и перейти к карточкам"
+msgstr "Create and add cards"
+
+#: .\flashcards\templates\flashcards\deck_list.html:16
+msgid "Флеш-карточки"
+msgstr "Flashcards"
+
+#: .\flashcards\templates\flashcards\deck_list.html:17
+msgid ""
+"Изучайте бурятские слова и выражения по наборам экспертов или создавайте "
+"собственные карточки."
+msgstr ""
+"Learn Buryat words and phrases using expert sets or create your own "
+"flashcards."
+
+#: .\flashcards\templates\flashcards\deck_list.html:21
+#| msgid "Создать курс"
+msgid "Создать набор"
+msgstr "Create set"
+
+#: .\flashcards\templates\flashcards\deck_list.html:23
+msgid "Войдите, чтобы создать набор"
+msgstr "Log in to create a set"
+
+#: .\flashcards\templates\flashcards\deck_list.html:30
+msgid "Мои наборы карточек"
+msgstr "My flashcard sets"
+
+#: .\flashcards\templates\flashcards\deck_list.html:39
+#: .\flashcards\templates\flashcards\deck_list.html:81
+#: .\flashcards\templates\flashcards\manage_deck.html:19
+#, python-format
+msgid "Карточек: %(cnt)s"
+msgstr "Cards: %(cnt)s"
+
+#: .\flashcards\templates\flashcards\deck_list.html:44
+msgid "Личный"
+msgstr "Private"
+
+#: .\flashcards\templates\flashcards\deck_list.html:52
+#: .\flashcards\templates\flashcards\deck_list.html:93
+#| msgid "Дата создания"
+msgid "Без описания"
+msgstr "No description"
+
+#: .\flashcards\templates\flashcards\deck_list.html:56
+msgid "Учить"
+msgstr "Study"
+
+#: .\flashcards\templates\flashcards\deck_list.html:57
+#: .\flashcards\templates\flashcards\deck_list.html:99
+#| msgid "Управление курсами"
+msgid "Управление"
+msgstr "Manage"
+
+#: .\flashcards\templates\flashcards\deck_list.html:65
+msgid ""
+"У вас пока нет собственных наборов карточек. Создайте свой первый набор для "
+"запоминания слов!"
+msgstr ""
+"You do not have any flashcard sets yet. Create your first set to start "
+"memorizing words!"
+
+#: .\flashcards\templates\flashcards\deck_list.html:72
+#| msgid "Опубликовано"
+msgid "Опубликованные наборы"
+msgstr "Published sets"
+
+#: .\flashcards\templates\flashcards\deck_list.html:97
+#| msgid "Открыть курс"
+msgid "Открыть набор"
+msgstr "Open set"
+
+#: .\flashcards\templates\flashcards\deck_list.html:108
+#| msgid "В данном курсе пока нет опубликованных уроков."
+msgid "Пока нет опубликованных наборов карточек от экспертов."
+msgstr "No published flashcard sets from experts yet."
+
+#: .\flashcards\templates\flashcards\manage_deck.html:5
+#: .\flashcards\templates\flashcards\study_deck.html:22
+#| msgid "Управление курсами"
+msgid "Управление набором"
+msgstr "Manage set"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:22
+#| msgid "Опубликовано"
+msgid "Опубликован для всех"
+msgstr "Published for everyone"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:24
+msgid "Личный (виден только вам)"
+msgstr "Private (visible only to you)"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:32
+#| msgid "Описание курса"
+msgid "Описание не указано."
+msgstr "No description provided."
+
+#: .\flashcards\templates\flashcards\manage_deck.html:37
+#| msgid "Зарегистрироваться"
+msgid "Тренироваться"
+msgstr "Practice"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:40
+#| msgid "Редактировать название и описание теста"
+msgid "Изменить название и описание"
+msgstr "Edit title and description"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:48
+#| msgid "Опубликовать"
+msgid "Опубликовать для всех"
+msgstr "Publish for everyone"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:53
+#| msgid "Удалить весь тест со всеми вопросами?"
+msgid "Удалить этот набор вместе со всеми карточками?"
+msgstr "Delete this set along with all its cards?"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:55
+#| msgid "Удалить вопрос"
+msgid "Удалить набор"
+msgstr "Delete set"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:61
+#: .\flashcards\templates\flashcards\manage_deck.html:91
+#| msgid "Добавить вопрос"
+msgid "Добавить карточку"
+msgstr "Add card"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:96
+msgid "Карточки в наборе"
+msgstr "Cards in set"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:105
+#| msgid "Изменить курс"
+msgid "Изменить"
+msgstr "Edit"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:106
+#| msgid "Удалить тест"
+msgid "Удалить эту карточку?"
+msgstr "Delete this card?"
+
+#: .\flashcards\templates\flashcards\manage_deck.html:114
+#| msgid "В этом тесте пока нет вопросов. Самое время добавить первый!"
+msgid ""
+"В этом наборе пока нет карточек. Добавьте первую карточку с помощью формы "
+"выше!"
+msgstr ""
+"There are no cards in this set yet. Add your first card using the form "
+"above!"
+
+#: .\flashcards\templates\flashcards\study_deck.html:48
+#| msgid "Перепройти тест"
+msgid "Перемешать"
+msgstr "Shuffle"
+
+#: .\flashcards\templates\flashcards\study_deck.html:49
+msgid "Сначала перевод"
+msgstr "Definition first"
+
+#: .\flashcards\templates\flashcards\study_deck.html:50
+#| msgid "Не начат"
+msgid "Сначала"
+msgstr "Restart"
+
+#: .\flashcards\templates\flashcards\study_deck.html:56
+#: .\flashcards\templates\flashcards\study_deck.html:60
+msgid "Термин"
+msgstr "Term"
+
+#: .\flashcards\templates\flashcards\study_deck.html:57
+#: .\flashcards\templates\flashcards\study_deck.html:65
+#| msgid "Последнее изменение"
+msgid "Перевод / определение"
+msgstr "Translation / definition"
+
+#: .\flashcards\templates\flashcards\study_deck.html:62
+#: .\flashcards\templates\flashcards\study_deck.html:67
+msgid "Нажмите на карточку или Пробел, чтобы перевернуть"
+msgstr "Click the card or press Space to flip"
+
+#: .\flashcards\templates\flashcards\study_deck.html:73
+msgid "Назад"
+msgstr "Previous"
+
+#: .\flashcards\templates\flashcards\study_deck.html:74
+#| msgid "Перепройти тест"
+msgid "Перевернуть"
+msgstr "Flip"
+
+#: .\flashcards\templates\flashcards\study_deck.html:75
+msgid "Далее"
+msgstr "Next"
+
+#: .\flashcards\templates\flashcards\study_deck.html:79
+msgid "Все карточки в наборе"
+msgstr "All cards in this set"
+
+#: .\flashcards\templates\flashcards\study_deck.html:91
+#| msgid "В данном курсе пока нет опубликованных уроков."
+msgid "В этом наборе пока нет ни одной карточки."
+msgstr "There are no cards in this set yet."
+
+#: .\flashcards\templates\flashcards\study_deck.html:93
+#| msgid "Добавить вопрос"
+msgid "Добавить карточки"
+msgstr "Add cards"
+
+#: .\flashcards\views.py:59
+#| msgid "Ваш аккаунт успешно активирован. Теперь вы можете войти."
+msgid "Набор карточек успешно создан. Теперь добавьте карточки!"
+msgstr "Flashcard set created successfully. Now add some cards!"
+
+#: .\flashcards\views.py:84
+#| msgid "Вопрос успешно добавлен."
+msgid "Набор карточек успешно обновлен."
+msgstr "Flashcard set updated successfully."
+
+#: .\flashcards\views.py:86
+#| msgid "Вы не ввели никаких изменений."
+msgid "Вы не внесли никаких изменений."
+msgstr "You have not made any changes."
+
+#: .\flashcards\views.py:109
+#| msgid "Вопрос успешно удален."
+msgid "Набор карточек успешно удален."
+msgstr "Flashcard set deleted successfully."
+
+#: .\flashcards\views.py:146
+#| msgid "Урок успешно добавлен в черновик."
+msgid "Набор карточек переведен в черновик."
+msgstr "Flashcard set moved to draft."
+
+#: .\flashcards\views.py:156
+#| msgid "Ваш аккаунт успешно активирован. Теперь вы можете войти."
+msgid "Набор карточек успешно опубликован для всех пользователей."
+msgstr "Flashcard set published for all users."
+
+#: .\flashcards\views.py:174
+#| msgid "Вопрос успешно добавлен."
+msgid "Карточка добавлена."
+msgstr "Card added."
+
+#: .\flashcards\views.py:202
+#| msgid "Вопрос успешно добавлен."
+msgid "Карточка успешно обновлена."
+msgstr "Card updated successfully."
+
+#: .\flashcards\views.py:232
+msgid ""
+"Карточка удалена. Набор переведен в черновик, так как в нем не осталось "
+"карточек."
+msgstr "Card deleted. Set moved to draft because it has no cards left."
+
+#: .\flashcards\views.py:235
+#| msgid "Курс успешно удален."
+msgid "Карточка удалена."
+msgstr "Card deleted."
+
+#: .\flashcards\views.py:247
+#| msgid "Урок не найден."
+msgid "Набор карточек не найден."
+msgstr "Flashcard set not found."
+
+#: .\home\templates\home\about.html:3 .\templates\base.html:176
 msgid "Об авторе"
 msgstr "About the author"
 
@@ -776,12 +1197,10 @@ msgid "Каждый может повлиять на развитие платф
 msgstr "Everyone can make a difference. Thank you for your attention!"
 
 #: .\home\templates\home\about.html:76
-#| msgid "Ссылки"
 msgid "Ссылки:"
 msgstr "Links:"
 
 #: .\home\templates\home\about.html:79
-#| msgid "Онлайн-площадка сохранения и развития бурятского языка."
 msgid "сэсэн | веб-приложение для изучения бурятского языка"
 msgstr "Sesen | Web application for learning the Buryat language"
 
@@ -789,7 +1208,7 @@ msgstr "Sesen | Web application for learning the Buryat language"
 msgid "ссылка на репозиторий"
 msgstr "repository link"
 
-#: .\home\templates\home\agreement.html:3 .\templates\base.html:175
+#: .\home\templates\home\agreement.html:3 .\templates\base.html:178
 msgid "Пользовательское соглашение"
 msgstr "Terms of Service"
 
@@ -969,7 +1388,7 @@ msgstr ""
 "5.2. The Administration is not liable for Platform failures caused by "
 "hosting provider or Internet connectivity issues on the User side."
 
-#: .\home\templates\home\confidential.html:3 .\templates\base.html:174
+#: .\home\templates\home\confidential.html:3 .\templates\base.html:177
 msgid "Политика конфиденциальности"
 msgstr "Privacy Policy"
 
@@ -1116,7 +1535,6 @@ msgstr ""
 "platform administration at: <strong>webappsesen@yandex.ru</strong>."
 
 #: .\home\templates\home\homepage.html:4
-#| msgid "Главная"
 msgid "Главная страница"
 msgstr "Home page"
 
@@ -1348,7 +1766,6 @@ msgid "Создать и добавить вопросы"
 msgstr "Create and add questions"
 
 #: .\quizzes\templates\quizzes\quiz.html:4
-#| msgid "Тесты"
 msgid "Тест"
 msgstr "Quiz"
 
@@ -1479,11 +1896,6 @@ msgstr "Edit question"
 msgid "Редактирование теста"
 msgstr "Edit quiz"
 
-#: .\quizzes\templates\quizzes\update_quiz.html:57
-#| msgid "Аккаунт успешно создан."
-msgid "Сохранить изменения"
-msgstr "Save changes"
-
 #: .\quizzes\views.py:34
 msgid "Тест не найден."
 msgstr "Quiz not found."
@@ -1501,32 +1913,26 @@ msgid "Тест пройден."
 msgstr "Quiz passed."
 
 #: .\quizzes\views.py:130
-#| msgid "Аккаунт успешно создан."
 msgid "Тест успешно создан."
 msgstr "Quiz created successfully."
 
 #: .\quizzes\views.py:177
-#| msgid "Аккаунт успешно создан."
 msgid "Тест успешно изменен."
 msgstr "Quiz updated successfully."
 
 #: .\quizzes\views.py:204
-#| msgid "Аккаунт успешно создан."
 msgid "Тест успешно удален."
 msgstr "Quiz deleted successfully."
 
 #: .\quizzes\views.py:234
-#| msgid "Аккаунт успешно создан."
 msgid "Вопрос успешно добавлен."
 msgstr "Question added successfully."
 
 #: .\quizzes\views.py:269
-#| msgid "Аккаунт успешно создан."
 msgid "Вопрос успешно удален."
 msgstr "Question deleted successfully."
 
 #: .\quizzes\views.py:298
-#| msgid "Аккаунт успешно создан."
 msgid "Вопрос успешно изменен."
 msgstr "Question updated successfully."
 
@@ -1567,7 +1973,6 @@ msgid "Лайки"
 msgstr "Likes"
 
 #: .\social\templates\social\comment_item.html:60
-#| msgid "Об авторах"
 msgid "автор курса"
 msgstr "course author"
 
@@ -1622,60 +2027,60 @@ msgstr "Comment length must be between 1 and 1000 characters."
 msgid "У вас нет прав для удаления этого комментария."
 msgstr "You do not have permission to delete this comment."
 
-#: .\templates\base.html:34 .\templates\base.html:110
-#: .\templates\base.html:165
+#: .\templates\base.html:34 .\templates\base.html:111
+#: .\templates\base.html:167
 msgid "Главная"
 msgstr "Main page"
 
-#: .\templates\base.html:45 .\templates\base.html:106
+#: .\templates\base.html:46 .\templates\base.html:107
 #: .\users\templates\users\profile.html:3
 msgid "Профиль"
 msgstr "Profile"
 
-#: .\templates\base.html:55 .\templates\base.html:80 .\templates\base.html:125
+#: .\templates\base.html:56 .\templates\base.html:81 .\templates\base.html:127
 msgid "Switch to English"
 msgstr "Сменить на русский язык"
 
-#: .\templates\base.html:64 .\templates\base.html:89 .\templates\base.html:127
+#: .\templates\base.html:65 .\templates\base.html:90 .\templates\base.html:129
 msgid "Перейти на русский"
 msgstr "Switch to Russian"
 
-#: .\templates\base.html:70 .\templates\base.html:108
+#: .\templates\base.html:71 .\templates\base.html:109
 #: .\users\templates\users\register.html:81
 msgid "Войти"
 msgstr "Log in"
 
-#: .\templates\base.html:157
+#: .\templates\base.html:159
 msgid "Онлайн-площадка сохранения и развития бурятского языка."
 msgstr ""
 "An online platform for the preservation and development of the Buryat "
 "language."
 
-#: .\templates\base.html:158
+#: .\templates\base.html:160
 msgid "Давайте беречь наш язык"
 msgstr "Let's take care of the Buryad language."
 
-#: .\templates\base.html:164
+#: .\templates\base.html:166
 msgid "Ссылки"
 msgstr "Links"
 
-#: .\templates\base.html:172
+#: .\templates\base.html:175
 msgid "Информация"
 msgstr "Information"
 
-#: .\templates\base.html:181
+#: .\templates\base.html:184
 msgid "Контакты и соцсети"
 msgstr "Contacts & Social Media"
 
-#: .\templates\base.html:183
+#: .\templates\base.html:186
 msgid "Написать поддержке"
 msgstr "Write to support"
 
-#: .\templates\base.html:194
+#: .\templates\base.html:197
 msgid "Сэсэн. Все права защищены."
 msgstr "Sesen. All rights reserved."
 
-#: .\templates\base.html:209
+#: .\templates\base.html:212
 msgid ""
 "Мы используем файлы cookie, чтобы сделать платформу «Сэсэн» удобнее. "
 "Оставаясь на сайте, вы соглашаетесь с нашей"
@@ -1683,16 +2088,15 @@ msgstr ""
 "We use cookies to make \"Sesen\" more convenient. By remaining on the site, "
 "you agree to our"
 
-#: .\templates\base.html:209
+#: .\templates\base.html:212
 msgid "политикой конфиденциальности"
 msgstr "privacy policy"
 
-#: .\templates\base.html:210
+#: .\templates\base.html:213
 msgid "Отлично"
 msgstr "Got it"
 
 #: .\templates\registration\activation_complete.html:3
-#| msgid "Аккаунт успешно создан."
 msgid "Аккаунт активирован"
 msgstr "Account activated"
 
@@ -1710,7 +2114,6 @@ msgstr ""
 #: .\templates\registration\activation_complete.html:21
 #: .\templates\registration\password_reset_complete.html:58
 #: .\users\templates\users\login.html:51
-#| msgid "Вход в аккаунт"
 msgid "Войти в аккаунт"
 msgstr "Log in to account"
 
@@ -1753,12 +2156,10 @@ msgid ""
 msgstr "Please check your inbox and click the link to log in."
 
 #: .\templates\registration\password_reset_complete.html:4
-#| msgid "Аккаунт успешно создан."
 msgid "Пароль изменен"
 msgstr "Password changed"
 
 #: .\templates\registration\password_reset_complete.html:54
-#| msgid "Аккаунт успешно создан."
 msgid "Пароль изменен!"
 msgstr "Password changed!"
 
@@ -1772,12 +2173,10 @@ msgstr "Your new password has been saved. You can now use it to log in."
 #: .\templates\registration\password_reset_done.html:4
 #: .\templates\registration\password_reset_form.html:4
 #: .\templates\registration\password_reset_form.html:70
-#| msgid "Неверный логин или пароль"
 msgid "Восстановление пароля"
 msgstr "Password recovery"
 
 #: .\templates\registration\password_reset_confirm.html:130
-#| msgid "Неверный логин или пароль"
 msgid "Новый пароль"
 msgstr "New password"
 
@@ -1937,7 +2336,6 @@ msgid "Эксперт"
 msgstr "Expert"
 
 #: .\users\models.py:59 .\users\templates\users\profile.html:64
-#| msgid "Главная"
 msgid "Ударная серия"
 msgstr "Streak"
 
@@ -1950,7 +2348,6 @@ msgid "Вход в аккаунт"
 msgstr "Log in"
 
 #: .\users\templates\users\login.html:54
-#| msgid "Неверный логин или пароль"
 msgid "Забыли пароль?"
 msgstr "Forgot password?"
 
@@ -1959,7 +2356,6 @@ msgid "Восстановить"
 msgstr "Recover"
 
 #: .\users\templates\users\login.html:55
-#| msgid "Вход в аккаунт"
 msgid "Нет аккаунта?"
 msgstr "Don't have an account?"
 
@@ -1994,7 +2390,6 @@ msgstr ""
 " all your data!"
 
 #: .\users\templates\users\profile.html:47
-#| msgid "Вход в аккаунт"
 msgid "Удалить аккаунт"
 msgstr "Delete account"
 
@@ -2003,7 +2398,6 @@ msgid "Пройдено уроков"
 msgstr "Lessons completed"
 
 #: .\users\templates\users\profile.html:59
-#| msgid "Начать обучение"
 msgid "за все время обучения"
 msgstr "in total"
 
@@ -2012,7 +2406,6 @@ msgid "активности подряд!"
 msgstr "active days in a row!"
 
 #: .\users\templates\users\profile.html:89
-#| msgid "Начать обучение"
 msgid "Моё обучение"
 msgstr "My learning"
 
@@ -2030,7 +2423,6 @@ msgstr "of"
 
 #: .\users\templates\users\register.html:3
 #: .\users\templates\users\register.html:20
-#| msgid "Информация"
 msgid "Регистрация"
 msgstr "Registration"
 
@@ -2055,18 +2447,15 @@ msgid "Политикой конфиденциальности"
 msgstr "Privacy Policy"
 
 #: .\users\templates\users\register.html:78
-#| msgid "Вход в аккаунт"
 msgid "Создать аккаунт"
 msgstr "Create account"
 
 #: .\users\templates\users\register.html:81
-#| msgid "Вход в аккаунт"
 msgid "Уже есть аккаунт?"
 msgstr "Already have an account?"
 
 #: .\users\templates\users\update_password.html:3
 #: .\users\templates\users\update_password.html:20
-#| msgid "Неверный логин или пароль"
 msgid "Изменение пароля"
 msgstr "Password change"
 
@@ -2117,7 +2506,6 @@ msgid "Данный адрес электронной почты уже испо
 msgstr "This email address is already in use by another user."
 
 #: .\users\views.py:112
-#| msgid "Аккаунт успешно создан."
 msgid "Email успешно изменен."
 msgstr "Email updated successfully."
 
@@ -2130,7 +2518,6 @@ msgid "Неверный логин или пароль"
 msgstr "Invalid username or password"
 
 #: .\users\views.py:150
-#| msgid "Аккаунт успешно создан."
 msgid "Аккаунт успешно удален."
 msgstr "Account deleted successfully."
 
@@ -2166,7 +2553,6 @@ msgid "Ошибка отправки письма. Попробуйте позж
 msgstr "Error sending email. Please try again later."
 
 #: .\users\views.py:250
-#| msgid "Аккаунт успешно создан."
 msgid "Данные успешно изменены."
 msgstr "Profile data updated successfully."
 
@@ -2175,7 +2561,6 @@ msgid "Вы не ввели никаких изменений."
 msgstr "You haven't made any changes."
 
 #: .\users\views.py:267
-#| msgid "Аккаунт успешно создан."
 msgid "Пароль успешно изменен."
 msgstr "Password changed successfully."
 

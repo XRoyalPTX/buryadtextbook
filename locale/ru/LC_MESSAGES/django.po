@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 18:55+0300\n"
+"POT-Creation-Date: 2026-12-09 18:01+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,11 +20,11 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: .\buryadtextbook\settings.py:132
+#: .\buryadtextbook\settings.py:133
 msgid "Russian"
 msgstr ""
 
-#: .\buryadtextbook\settings.py:133
+#: .\buryadtextbook\settings.py:134
 msgid "English"
 msgstr ""
 
@@ -61,18 +61,21 @@ msgid "Описание курса не может быть длиннее 1500 
 msgstr ""
 
 #: .\courses\models.py:24 .\courses\templates\courses\courses.html:39
+#: .\flashcards\models.py:27
+#: .\flashcards\templates\flashcards\deck_list.html:87
+#: .\flashcards\templates\flashcards\study_deck.html:30
 msgid "Автор"
 msgstr ""
 
-#: .\courses\models.py:27 .\courses\models.py:72
+#: .\courses\models.py:27 .\courses\models.py:72 .\flashcards\models.py:29
 msgid "Опубликовано"
 msgstr ""
 
-#: .\courses\models.py:28
+#: .\courses\models.py:28 .\flashcards\models.py:30
 msgid "Дата создания"
 msgstr ""
 
-#: .\courses\models.py:29
+#: .\courses\models.py:29 .\flashcards\models.py:31
 msgid "Последнее изменение"
 msgstr ""
 
@@ -176,6 +179,7 @@ msgstr ""
 
 #: .\courses\templates\courses\course_card.html:7
 #: .\courses\templates\courses\lesson_card.html:9
+#: .\flashcards\templates\flashcards\deck_list.html:42
 msgid "Опубликован"
 msgstr ""
 
@@ -199,6 +203,7 @@ msgstr ""
 
 #: .\courses\templates\courses\course_card.html:31
 #: .\courses\templates\courses\lesson_card.html:34
+#: .\flashcards\templates\flashcards\manage_deck.html:46
 msgid "В черновик"
 msgstr ""
 
@@ -234,7 +239,7 @@ msgstr ""
 #: .\courses\templates\courses\courses.html:3
 #: .\courses\templates\courses\studio_courses.html:3
 #: .\home\templates\home\homepage.html:38 .\templates\base.html:35
-#: .\templates\base.html:111 .\templates\base.html:166
+#: .\templates\base.html:112 .\templates\base.html:168
 msgid "Курсы"
 msgstr ""
 
@@ -357,13 +362,14 @@ msgid ""
 msgstr ""
 
 #: .\courses\templates\courses\lesson_card.html:64
+#: .\flashcards\templates\flashcards\manage_deck.html:108
 #: .\social\templates\social\comment_item.html:91
 msgid "Удалить"
 msgstr ""
 
 #: .\courses\templates\courses\studio_courses.html:3
-#: .\courses\templates\courses\studio_lessons.html:3 .\templates\base.html:38
-#: .\templates\base.html:114
+#: .\courses\templates\courses\studio_lessons.html:3 .\templates\base.html:39
+#: .\templates\base.html:116
 msgid "Студия"
 msgstr ""
 
@@ -564,8 +570,8 @@ msgid "Сэсэн"
 msgstr ""
 
 #: .\features\templates\features\dictionary.html:3
-#: .\features\templates\features\dictionary.html:26 .\templates\base.html:36
-#: .\templates\base.html:112
+#: .\features\templates\features\dictionary.html:26 .\templates\base.html:37
+#: .\templates\base.html:114
 msgid "Словарь"
 msgstr ""
 
@@ -631,7 +637,382 @@ msgid ""
 "burlang</a>"
 msgstr ""
 
-#: .\home\templates\home\about.html:3 .\templates\base.html:173
+#: .\flashcards\forms.py:14
+msgid "Например: Базовые глаголы бурятского языка"
+msgstr ""
+
+#: .\flashcards\forms.py:22
+msgid "Краткое описание набора (необязательно)"
+msgstr ""
+
+#: .\flashcards\forms.py:31
+msgid "Введите название набора."
+msgstr ""
+
+#: .\flashcards\forms.py:43
+msgid "Слово или фраза (например: Сайн байна)"
+msgstr ""
+
+#: .\flashcards\forms.py:51
+msgid "Перевод или значение (например: Здравствуйте)"
+msgstr ""
+
+#: .\flashcards\forms.py:60
+msgid "Введите термин."
+msgstr ""
+
+#: .\flashcards\forms.py:66
+msgid "Введите перевод или определение."
+msgstr ""
+
+#: .\flashcards\models.py:13
+msgid "Название набора"
+msgstr ""
+
+#: .\flashcards\models.py:15
+msgid "Название набора не может быть длиннее 120 символов."
+msgstr ""
+
+#: .\flashcards\models.py:18
+msgid "Описание набора"
+msgstr ""
+
+#: .\flashcards\models.py:21
+msgid "Описание набора не может быть длиннее 1000 символов."
+msgstr ""
+
+#: .\flashcards\models.py:35 .\flashcards\models.py:75
+msgid "Набор карточек"
+msgstr ""
+
+#: .\flashcards\models.py:36
+msgid "Наборы карточек"
+msgstr ""
+
+#: .\flashcards\models.py:47
+msgid ""
+"Публиковать наборы карточек для всех могут только пользователи с ролью "
+"\"Эксперт\"."
+msgstr ""
+
+#: .\flashcards\models.py:51 .\flashcards\views.py:151
+msgid ""
+"Нельзя опубликовать пустой набор карточек. Добавьте хотя бы одну карточку."
+msgstr ""
+
+#: .\flashcards\models.py:78
+msgid "Термин (лицевая сторона)"
+msgstr ""
+
+#: .\flashcards\models.py:80
+msgid "Термин не может быть длиннее 255 символов."
+msgstr ""
+
+#: .\flashcards\models.py:83
+msgid "Перевод / определение (обратная сторона)"
+msgstr ""
+
+#: .\flashcards\models.py:84
+msgid "Определение не может быть длиннее 1000 символов."
+msgstr ""
+
+#: .\flashcards\models.py:89
+msgid "Порядковый номер"
+msgstr ""
+
+#: .\flashcards\models.py:94
+msgid "Карточка"
+msgstr ""
+
+#: .\flashcards\models.py:95 .\flashcards\templates\flashcards\deck_list.html:5
+#: .\templates\base.html:36 .\templates\base.html:113 .\templates\base.html:169
+msgid "Карточки"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\card_form.html:5
+#: .\flashcards\templates\flashcards\card_form.html:17
+msgid "Редактирование карточки"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\card_form.html:15
+#: .\flashcards\templates\flashcards\deck_form.html:16
+msgid "Назад к набору"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\card_form.html:18
+#, python-format
+msgid "Набор: <strong>%(title)s</strong>"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\card_form.html:37
+#: .\flashcards\templates\flashcards\deck_form.html:50
+#: .\quizzes\templates\quizzes\update_quiz.html:57
+msgid "Сохранить изменения"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:5
+msgid "Редактирование набора"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:5
+msgid "Создание набора"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:17
+msgid "Редактирование набора карточек"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:19
+#: .\flashcards\templates\flashcards\manage_deck.html:14
+#: .\flashcards\templates\flashcards\study_deck.html:20
+msgid "К списку наборов"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:20
+msgid "Создание набора карточек"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:21
+msgid ""
+"Укажите название и описание, после чего вы сможете наполнить набор "
+"карточками."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:38
+msgid "До 120 символов."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:40
+msgid "До 1000 символов (необязательно)."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_form.html:52
+msgid "Создать и перейти к карточкам"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:16
+msgid "Флеш-карточки"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:17
+msgid ""
+"Изучайте бурятские слова и выражения по наборам экспертов или создавайте "
+"собственные карточки."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:21
+msgid "Создать набор"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:23
+msgid "Войдите, чтобы создать набор"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:30
+msgid "Мои наборы карточек"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:39
+#: .\flashcards\templates\flashcards\deck_list.html:81
+#: .\flashcards\templates\flashcards\manage_deck.html:19
+#, python-format
+msgid "Карточек: %(cnt)s"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:44
+msgid "Личный"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:52
+#: .\flashcards\templates\flashcards\deck_list.html:93
+msgid "Без описания"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:56
+msgid "Учить"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:57
+#: .\flashcards\templates\flashcards\deck_list.html:99
+msgid "Управление"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:65
+msgid ""
+"У вас пока нет собственных наборов карточек. Создайте свой первый набор для "
+"запоминания слов!"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:72
+msgid "Опубликованные наборы"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:97
+msgid "Открыть набор"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\deck_list.html:108
+msgid "Пока нет опубликованных наборов карточек от экспертов."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:5
+#: .\flashcards\templates\flashcards\study_deck.html:22
+msgid "Управление набором"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:22
+msgid "Опубликован для всех"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:24
+msgid "Личный (виден только вам)"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:32
+msgid "Описание не указано."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:37
+msgid "Тренироваться"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:40
+msgid "Изменить название и описание"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:48
+msgid "Опубликовать для всех"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:53
+msgid "Удалить этот набор вместе со всеми карточками?"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:55
+msgid "Удалить набор"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:61
+#: .\flashcards\templates\flashcards\manage_deck.html:91
+msgid "Добавить карточку"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:96
+msgid "Карточки в наборе"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:105
+msgid "Изменить"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:106
+msgid "Удалить эту карточку?"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\manage_deck.html:114
+msgid ""
+"В этом наборе пока нет карточек. Добавьте первую карточку с помощью формы "
+"выше!"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:48
+msgid "Перемешать"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:49
+msgid "Сначала перевод"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:50
+msgid "Сначала"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:56
+#: .\flashcards\templates\flashcards\study_deck.html:60
+msgid "Термин"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:57
+#: .\flashcards\templates\flashcards\study_deck.html:65
+msgid "Перевод / определение"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:62
+#: .\flashcards\templates\flashcards\study_deck.html:67
+msgid "Нажмите на карточку или Пробел, чтобы перевернуть"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:73
+msgid "Назад"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:74
+msgid "Перевернуть"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:75
+msgid "Далее"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:79
+msgid "Все карточки в наборе"
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:91
+msgid "В этом наборе пока нет ни одной карточки."
+msgstr ""
+
+#: .\flashcards\templates\flashcards\study_deck.html:93
+msgid "Добавить карточки"
+msgstr ""
+
+#: .\flashcards\views.py:59
+msgid "Набор карточек успешно создан. Теперь добавьте карточки!"
+msgstr ""
+
+#: .\flashcards\views.py:84
+msgid "Набор карточек успешно обновлен."
+msgstr ""
+
+#: .\flashcards\views.py:86
+msgid "Вы не внесли никаких изменений."
+msgstr ""
+
+#: .\flashcards\views.py:109
+msgid "Набор карточек успешно удален."
+msgstr ""
+
+#: .\flashcards\views.py:146
+msgid "Набор карточек переведен в черновик."
+msgstr ""
+
+#: .\flashcards\views.py:156
+msgid "Набор карточек успешно опубликован для всех пользователей."
+msgstr ""
+
+#: .\flashcards\views.py:174
+msgid "Карточка добавлена."
+msgstr ""
+
+#: .\flashcards\views.py:202
+msgid "Карточка успешно обновлена."
+msgstr ""
+
+#: .\flashcards\views.py:232
+msgid ""
+"Карточка удалена. Набор переведен в черновик, так как в нем не осталось "
+"карточек."
+msgstr ""
+
+#: .\flashcards\views.py:235
+msgid "Карточка удалена."
+msgstr ""
+
+#: .\flashcards\views.py:247
+msgid "Набор карточек не найден."
+msgstr ""
+
+#: .\home\templates\home\about.html:3 .\templates\base.html:176
 msgid "Об авторе"
 msgstr ""
 
@@ -741,7 +1122,7 @@ msgstr ""
 msgid "ссылка на репозиторий"
 msgstr ""
 
-#: .\home\templates\home\agreement.html:3 .\templates\base.html:175
+#: .\home\templates\home\agreement.html:3 .\templates\base.html:178
 msgid "Пользовательское соглашение"
 msgstr ""
 
@@ -889,7 +1270,7 @@ msgid ""
 "Пользователя."
 msgstr ""
 
-#: .\home\templates\home\confidential.html:3 .\templates\base.html:174
+#: .\home\templates\home\confidential.html:3 .\templates\base.html:177
 msgid "Политика конфиденциальности"
 msgstr ""
 
@@ -1361,10 +1742,6 @@ msgstr ""
 msgid "Редактирование теста"
 msgstr ""
 
-#: .\quizzes\templates\quizzes\update_quiz.html:57
-msgid "Сохранить изменения"
-msgstr ""
-
 #: .\quizzes\views.py:34
 msgid "Тест не найден."
 msgstr ""
@@ -1496,67 +1873,67 @@ msgstr ""
 msgid "У вас нет прав для удаления этого комментария."
 msgstr ""
 
-#: .\templates\base.html:34 .\templates\base.html:110 .\templates\base.html:165
+#: .\templates\base.html:34 .\templates\base.html:111 .\templates\base.html:167
 msgid "Главная"
 msgstr ""
 
-#: .\templates\base.html:45 .\templates\base.html:106
+#: .\templates\base.html:46 .\templates\base.html:107
 #: .\users\templates\users\profile.html:3
 msgid "Профиль"
 msgstr ""
 
-#: .\templates\base.html:55 .\templates\base.html:80 .\templates\base.html:125
+#: .\templates\base.html:56 .\templates\base.html:81 .\templates\base.html:127
 msgid "Switch to English"
 msgstr ""
 
-#: .\templates\base.html:64 .\templates\base.html:89 .\templates\base.html:127
+#: .\templates\base.html:65 .\templates\base.html:90 .\templates\base.html:129
 msgid "Перейти на русский"
 msgstr ""
 
-#: .\templates\base.html:70 .\templates\base.html:108
+#: .\templates\base.html:71 .\templates\base.html:109
 #: .\users\templates\users\register.html:81
 msgid "Войти"
 msgstr ""
 
-#: .\templates\base.html:157
+#: .\templates\base.html:159
 msgid "Онлайн-площадка сохранения и развития бурятского языка."
 msgstr ""
 
-#: .\templates\base.html:158
+#: .\templates\base.html:160
 msgid "Давайте беречь наш язык"
 msgstr ""
 
-#: .\templates\base.html:164
+#: .\templates\base.html:166
 msgid "Ссылки"
 msgstr ""
 
-#: .\templates\base.html:172
+#: .\templates\base.html:175
 msgid "Информация"
 msgstr ""
 
-#: .\templates\base.html:181
+#: .\templates\base.html:184
 msgid "Контакты и соцсети"
 msgstr ""
 
-#: .\templates\base.html:183
+#: .\templates\base.html:186
 msgid "Написать поддержке"
 msgstr ""
 
-#: .\templates\base.html:194
+#: .\templates\base.html:197
 msgid "Сэсэн. Все права защищены."
 msgstr ""
 
-#: .\templates\base.html:209
+#: .\templates\base.html:212
 msgid ""
 "Мы используем файлы cookie, чтобы сделать платформу «Сэсэн» удобнее. "
 "Оставаясь на сайте, вы соглашаетесь с нашей"
 msgstr ""
 
-#: .\templates\base.html:209
+#: .\templates\base.html:212
 msgid "политикой конфиденциальности"
 msgstr ""
 
-#: .\templates\base.html:210
+#: .\templates\base.html:213
 msgid "Отлично"
 msgstr ""
 
